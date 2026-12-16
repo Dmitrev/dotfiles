@@ -302,62 +302,6 @@ require("lazy").setup({
         enabled = true,
     },
     {
-        'shatur/neovim-ayu',
-        config = function()
-            -- vim.cmd.colorscheme("ayu-mirage")
-        end
-    },
-    {
-        'sainnhe/gruvbox-material',
-        lazy = false,
-        priority = 1000,
-        config = function()
-            -- Optionally configure and load the colorscheme
-            -- directly inside the plugin declaration.
-            vim.g.gruvbox_material_enable_italic = false
-            vim.g.gruvbox_material_disable_italic_comment = true
-            vim.g.gruvbox_material_foreground = 'original'
-            -- vim.cmd.colorscheme('gruvbox-material')
-        end
-    }, {
-        "rebelot/kanagawa.nvim",
-        lazy = false,
-        priority = 1000,
-        config = function()
-            -- vim.cmd.colorscheme('kanagawa')
-        end
-    },
-    {
-        "navarasu/onedark.nvim",
-        priority = 1000, -- make sure to load this before all the other start plugins
-        config = function()
-            -- require('onedark').setup {
-            --     style = 'warm'
-            -- }
-            -- require('onedark').load()
-        end
-    },
-    {
-        "nyoom-engineering/oxocarbon.nvim",
-        build = false,
-        config = function()
-            -- vim.cmd.colorscheme('oxocarbon')
-        end
-    },
-    { 
-        "blazkowolf/gruber-darker.nvim" ,
-        config = function()
-            require('gruber-darker').setup({
-              italic = {
-                strings = false,
-                comments = false,
-                folds = false,
-              },
-            })
-            -- vim.cmd.colorscheme('gruber-darker')
-        end
-    },
-    {
         "catppuccin/nvim",
         name = "catppuccin",
         priority = 1000,
@@ -366,10 +310,23 @@ require("lazy").setup({
         end
     },
     {
-        "rose-pine/neovim",
-        name = "rose-pine",
+        -- Improves integration with github cli
+        "justinmk/guh.nvim"
+    },
+    {
+        -- improved diff view for guh and other plugins like vim-fugitive
+        'barrettruth/diffs.nvim',
         config = function()
-            -- vim.cmd("colorscheme rose-pine")
+            vim.g.diffs = {
+                integrations = { 'fugitive', 'neogit', 'neojj', 'gitsigns' },
+            }
         end
+    },
+    {
+        'MeanderingProgrammer/render-markdown.nvim',
+        dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },
+        ---@module 'render-markdown'
+        ---@type render.md.UserConfig
+        opts = {},
     }
 }, opts)
