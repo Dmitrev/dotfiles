@@ -31,8 +31,15 @@ stow --dotfiles git
 
 ## Setting up a new machine
 
-`scripts/scripts/install.sh` (Arch) installs the base packages, sets zsh as the
-shell, installs `tree-sitter-cli` and stows the main packages.
+`scripts/scripts/install.sh` works on Arch and Ubuntu (and distros based on
+them). It detects which one it's on and installs the packages, Neovim
+(`neovim-nightly` from the AUR on Arch, built from source on Ubuntu), kitty,
+starship, syncthing, the Symbols Nerd Font and TPM, sets zsh as the shell and
+stows the main packages. It skips anything already installed, so it's safe to
+re-run.
+
+Syncthing starts differently per distro: a systemd user service on Arch, and
+the `autostart` package on Ubuntu.
 
 Clone with submodules, since `goodlord-config` is one:
 
