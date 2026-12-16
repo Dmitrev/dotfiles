@@ -38,6 +38,11 @@ starship, syncthing, the Symbols Nerd Font and TPM, sets zsh as the shell and
 stows the main packages. It skips anything already installed, so it's safe to
 re-run.
 
+To update Neovim on Ubuntu, run `~/scripts/update-neovim.sh` (nightly by
+default; pass `stable` or a tag like `v0.12.5` for something else). Each build
+gets its own folder in `~/.local/apps/neovim-dist/`, and the last 3 are kept
+for rolling back.
+
 Syncthing starts differently per distro: a systemd user service on Arch, and
 the `autostart` package on Ubuntu.
 

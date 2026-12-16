@@ -104,7 +104,7 @@ install_ubuntu() {
     # Ubuntu ships fd as `fdfind`
     ln -sf "$(command -v fdfind)" "$BIN_DIR/fd"
 
-    step "Neovim (built from source; Ubuntu's package is too old for vim.pack)"
+    step "Neovim nightly (built from source; Ubuntu's package is too old for vim.pack)"
     if have nvim; then
         echo "nvim already installed: $(nvim --version | head -1)"
     else
