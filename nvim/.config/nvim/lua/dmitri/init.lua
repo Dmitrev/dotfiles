@@ -1,6 +1,5 @@
 local configs = {
   "dmitri.set",
-  "dmitri.deps",
   "dmitri.lazy",
   "dmitri.filetypes",
   "dmitri.devicons",
@@ -15,7 +14,6 @@ local configs = {
   "dmitri.plugins.ai",
   "dmitri.keymaps",
   "dmitri.overrides",
-  "dmitri.colorscheme",
 }
 
 for _, config in ipairs(configs) do

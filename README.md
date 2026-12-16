@@ -1,83 +1,57 @@
-# Dependencies
-    - GNU stow `sudo apt install stow`
-    - [EB CLI](https://docs.amazonaws.cn/en_us/elasticbeanstalk/latest/dg/eb-cli3-install.html)
+# dotfiles
 
-# Automated installation (Mac only)
-
-```sh
-chmod u+x install.sh
-```
-
-```sh
-./install.sh
-```
-
-**Install script (todo)**
-
-- Install brew if not found
-- Install packer
-
-
-# Installation manual
-
-in order to create the Symlinks you need GNU Stow
-
-on Mac
-
-```sh
-brew install stow
-```
-
-
-# Todo mac brew todo:
-- tmux
-- bitwarden
-- git
-- kitty
-- pyenv
-- neovim
-- nvm
-
-## install packer
-
-the plugin manager used for nvim
-
-```sh
-git clone --depth 1 https://github.com/wbthomason/packer.nvim\
- ~/.local/share/nvim/site/pack/packer/start/packer.nvim
-```
+Personal config, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## How it works
 
-The dotfiles repo contains package folders on the first level.
-Inside each package folder you can find the associated config files.
+Each top-level folder is a stow *package*. Inside it, files sit at their path
+relative to `$HOME`:
 
-The files are structured like this:
-
-```sh
+```
 <package>/path/relative/to/home/file.conf
 ```
 
-This is so that stow knows where to put the files when symlinking
+For example `nvim/.config/nvim/init.lua` becomes `~/.config/nvim/init.lua`.
 
-**Make sure to run all of these commands from the dotfiles directory, because by default stow considers the current dir to be the dotfiles dir and one level up the target dir!!**
-
-### Enabling a package
-
-basically create the symlinks
+Run stow from the repo root: stow treats the current directory as the
+package directory and its parent (`~`) as the target.
 
 ```sh
-stow <package>
+stow nvim        # link a package
+stow -R nvim     # relink (after adding or removing files)
+stow -D nvim     # unlink
 ```
 
-for example
+The `git` package names its files `dot-gitconfig` etc., so it needs
+`--dotfiles`:
 
 ```sh
-stow nvim
+stow --dotfiles git
 ```
 
-### Disabling a package
+## Setting up a new machine
+
+`scripts/scripts/install.sh` (Arch) installs the base packages, sets zsh as the
+shell, installs `tree-sitter-cli` and stows the main packages.
+
+Clone with submodules, since `goodlord-config` is one:
 
 ```sh
-stow -D <package>
+git clone --recurse-submodules <repo> ~/dotfiles
 ```
+
+### tmux plugins
+
+Plugins live in `~/.config/tmux/plugins/` and are not tracked. Install TPM,
+then press `prefix + I` inside tmux to install the rest:
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+### Neovim
+
+Plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim), which
+bootstraps itself on first start. Versions are pinned in
+`nvim/.config/nvim/lazy-lock.json`. See `nvim/.config/nvim/README.md` for
+external dependencies.

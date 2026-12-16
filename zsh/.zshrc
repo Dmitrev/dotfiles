@@ -8,8 +8,6 @@ export PATH=$HOME/go/bin:$PATH
 export PATH=$HOME/.cargo/bin:$PATH
 COMPOSER_BIN="$HOME/.config/composer/vendor/bin"
 [ -d "$COMPOSER_BIN" ] && export PATH="$COMPOSER_BIN":$PATH
-export PATH="$HOME/.ebcli-virtual-env/executables:$PATH"
-export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 
 #phpenv
 export PHPENV_ROOT="$HOME/.local/apps/phpenv"
@@ -40,16 +38,7 @@ fi
 # color output ls
 alias ls="ls --color=always"
 alias sqlf="sql-formatter-cli --config '{\"tabWidth\": 4}'"
-# login to development
 alias src="source ~/.zshrc"
-
-alias meg_dev="eb use MEG-Development-82"
-alias meg_test="eb use MEG-Testing-82"
-alias meg_prod="eb use MEG-Live-82"
-
-alias ssh_dev="meg_dev && eb ssh"
-alias ssh_test="meg_test && eb ssh"
-alias ssh_prod="meg_prod && eb ssh"
 
 # restart bluetooth
 alias rbt="sudo /etc/init.d/bluetooth restart"
@@ -59,23 +48,15 @@ alias rbt="sudo /etc/init.d/bluetooth restart"
 alias rkbt="sudo modprobe -r btusb && sudo modprobe btusb"
 
 ## tmux shortcuts
-alias meg="~/scripts/meg.sh" # old setup
-alias megfeat="~/scripts/meg_feature.sh" # feature branch in new setup
-alias megfrontend="~/scripts/meg_frontend.sh" # feature branch in new setup
-alias megmysql="~/scripts/meg_mysql.sh" # feature branch in new setup
-alias megpr="~/scripts/meg_pr.sh" # feature branch in new setup
 alias dot="~/scripts/dot.sh"
 alias notes="~/scripts/notes.sh"
 
 ## docker aliases
-alias dockstop="docker container ls | awk '{print $$1 spnsorshipEntityName \" $$2}' | fzf | awk '{print $$1}' | xargs -I {} docker container stop" 
+# pick running containers with fzf (tab to multi-select) and stop them
+dockstop() {
+    docker container ls | fzf --multi --header-lines=1 | awk '{print $1}' | xargs -r docker container stop
+}
 alias ds='sudo systemctl restart docker && sudo systemctl daemon-reload && echo "docker restarted.."'
-
-# zellij shortcuts
-alias zj="zellij"
-# alias meg="zellij attach meg || zellij -s meg --layout ~/.config/zellij/layouts/meg.kdl"
-# alias dot="zellij attach dotfiles || zellij -s dotfiles --layout ~/.config/zellij/layouts/dotfiles.kdl"
-# alias rust="zellij --layout ~/.config/zellij/layouts/rust.kdl"
 
 # nvim stuff
 # LSP cache clear

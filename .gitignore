@@ -6,3 +6,9 @@ emacs/.config/emacs/eln-cache/*
 *~
 \#*\#
 .\#*
+
+# tmux plugins (installed by TPM, prefix + I)
+tmux/.config/tmux/plugins/
+
+# runtime logs (e.g. supervisord writes into supervisor/ via ~/supervisor symlink)
+*.log

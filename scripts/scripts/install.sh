@@ -43,7 +43,7 @@ stow kitty
 stow tmux
 stow scripts
 stow pomodoro
-stow git
+stow --dotfiles git
 stow phpactor
 
 echo "Done."
