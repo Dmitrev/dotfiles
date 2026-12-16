@@ -1,6 +1,6 @@
 local configs = {
   "dmitri.set",
-  "dmitri.lazy",
+  "dmitri.pack",
   "dmitri.filetypes",
   "dmitri.devicons",
   "dmitri.lsp",

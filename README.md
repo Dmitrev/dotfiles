@@ -51,7 +51,12 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 ### Neovim
 
-Plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim), which
-bootstraps itself on first start. Versions are pinned in
-`nvim/.config/nvim/lazy-lock.json`. See `nvim/.config/nvim/README.md` for
-external dependencies.
+Plugins are managed by Neovim's built-in package manager (`:h vim.pack`,
+needs Neovim 0.12+), set up in `nvim/.config/nvim/lua/dmitri/pack.lua`. They
+install on first start at the revisions pinned in
+`nvim/.config/nvim/nvim-pack-lock.json`.
+
+- Update: `:packupdate`, review, then `:write` to confirm.
+- Remove: delete the spec from `pack.lua`, then `:packdel <name>`.
+
+See `nvim/.config/nvim/README.md` for external dependencies.
